@@ -12,7 +12,7 @@
 
 CompleteTech LLC  
 30 N Gould St, Ste R, Sheridan, WY 82801, USA  
-Timothy.Gregg@complete.tech · complete.tech
+billing@example.com · complete.tech
 
 ## Bill To
 
@@ -33,7 +33,7 @@ accounts@northwindtrading.example
 
 ## Payment Instructions
 
-Remit by ACH or check referencing invoice number INV-2026-0461. Net 15 from issue date. Please direct billing questions to Timothy.Gregg@complete.tech.
+Remit by ACH or check referencing invoice number INV-2026-0461. Net 15 from issue date. Please direct billing questions to billing@example.com.
 
 ## Notes
 

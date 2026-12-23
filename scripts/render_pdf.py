@@ -53,7 +53,7 @@ BRAND = {
     "zebra": "#F8FAFC",
     "brand_name": "CompleteTech",
     "brand_tagline": "Billing Draft - Verify Before Use",
-    "contact": "complete.tech  ·  Timothy.Gregg@complete.tech",
+    "contact": "complete.tech  ·  contact@example.com",
 }
 
 INVOICE_SCOPE_TERMS = {

@@ -18,7 +18,7 @@ metadata:
       - kind: uv
         package: pypdfium2==5.8.0
       - kind: uv
-        package: pillow==12.2.0
+        package: pillow==13.0.0
 ---
 
 # Agentic Invoice Skill
@@ -127,7 +127,7 @@ Choose by the actual commercial trigger first.
 | Area | Runtime behavior |
 |---|---|
 | Execution | Runs local Python entry points: `scripts/render_invoice.py` and `scripts/render_pdf.py`. |
-| Reads | Bundled templates, references, examples, `assets/logo.png`, and user-provided Markdown or invoice variables. |
+| Reads | Bundled templates, references, examples, brand image assets, and user-provided Markdown or invoice variables. |
 | Writes | Only user-selected `--out`, `--png`, `--markdown-out`, or default `output/` artifact paths. |
 | Network | Not required and not used for invoice drafting or document rendering. |
 
@@ -174,13 +174,13 @@ python3 scripts/render_invoice.py --template milestone-invoice \
 | Markdown source | `--markdown-out artifact.md` |
 | Markdown only | `--no-pdf` |
 | Single-document invoice | `--no-cover` |
-| Existing billing Markdown to PDF | `python3 scripts/render_pdf.py --markdown invoice.md --out invoice.pdf --logo assets/logo.png --title "Invoice INV-2026-0461" --doc-type "MILESTONE INVOICE"` |
+| Existing billing Markdown to PDF | `python3 scripts/render_pdf.py --markdown invoice.md --out invoice.pdf --title "Invoice INV-2026-0461" --doc-type "MILESTONE INVOICE"` |
 
 | Rendering Support | Details |
 |---|---|
 | Markdown subset | `#`, `##`, `###`, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. |
 | Required package | `reportlab==4.5.1` for PDF rendering. |
-| Optional preview packages | `pypdfium2==5.8.0` and `pillow==12.2.0` for `--png`. |
+| Optional preview packages | `pypdfium2==5.8.0` and `pillow==13.0.0` for `--png`. |
 | Example output | See `assets/examples/` for rendered Markdown, PDF, and PNG artifacts. |
 
 ## Network Boundary
