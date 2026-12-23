@@ -81,7 +81,9 @@ This skill turns verified billing events, line items, contract references, credi
 
 ## Approval Check Before Issuance or Payment Request
 
-Keep generated invoices and payment requests as drafts until the billing/accounting approver explicitly approves them. In an orchestrated engagement, record that approval in `project_state.approvals.billing`, with `status: approved`, `approved_by`, and an ISO `approved_at` date.
+Keep invoices and payment requests as drafts until the billing or accounting approver explicitly authorizes each intended action. In an orchestrated engagement, record the approval in `project_state.approvals.billing` with `approved_by`, an ISO `approved_at` date, and evidence of the authorized scope.
+
+Reserve `status: approved` for full billing approval. The validator ignores `permits` for that status and accepts it for both issuance and payment requests. For partial or conditional approval, preserve the actual status and list only authorized actions in `permits`. For example, approval to issue the invoice alone uses `status: partial` and `permits: [issue_invoice]`. A payment request remains blocked until the approver authorizes `request_payment`.
 
 When `agentic-services-orchestrator-skill` is installed, run its validator against the engagement's current state for the action about to occur:
 
