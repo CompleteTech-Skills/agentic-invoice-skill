@@ -1,0 +1,150 @@
+{
+ "config_sha256": "1f2574231efd83aceadaceac8b099326c190d85517a01ab2888bf129c59b51bf",
+ "evidence": {
+  "config_sha256": "8e2095fe853cdae8c9e74994b5bd65d7a4e73874e868a05191cd47c28dbcd668",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC invoice PDFs for agentic development services, from deposit through final payment.",
+   "icon_sha256": "91cbbc396545c378987fe3fd79519fd2f3012411fcfecbc535f50cc764141acd",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-invoice-skill",
+   "topics": [
+    "agentic-development",
+    "agentic-workflows",
+    "billing",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "invoice",
+    "pdf-generator"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [
+   "generation:docs/images/banner.png",
+   "generation:docs/images/card.svg"
+  ],
+  "outputs": {
+   "README.md": {
+    "sha256": "c51129f5a0ceb1160b0be79458718ae5286fbff1bf66c6e9632063d2bc07ce82"
+   },
+   "assets/examples/example.png": {
+    "sha256": "4707d40c2dd32774fcda2063e3c3cf651c1077467f0f8f31e7299ad2afe9be02"
+   },
+   "docs/images/banner.png": {
+    "sha256": "eed036ab870b23cb2e5952090934bc2fa0d19528a5be13c941f37c0b8350b6bc"
+   },
+   "docs/images/card.svg": {
+    "sha256": "f20c8fc5cf76c281c9c59978cc1b75ae7b96b94ba47ca5c54ec5aa8d896ca4b4"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "c4b6c3f9bbab3f8fa0c0cb0028f4b3f58535e3051c0e8d6ce669ddf3538e2d90",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC invoice PDFs for agentic development services, from deposit through final payment.",
+  "icon_sha256": "91cbbc396545c378987fe3fd79519fd2f3012411fcfecbc535f50cc764141acd",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-invoice-skill",
+  "topics": [
+   "agentic-development",
+   "agentic-workflows",
+   "billing",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "invoice",
+   "pdf-generator"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 127116,
+   "chips": [
+    {
+     "box": [
+      520,
+      241.5,
+      170.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "topics",
+     "text": "Claude · Codex"
+    },
+    {
+     "box": [
+      702.0,
+      241.5,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      810.1,
+      241.5,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "c4b6c3f9bbab3f8fa0c0cb0028f4b3f58535e3051c0e8d6ce669ddf3538e2d90",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1248332368,
+   "scale": 2,
+   "sha256": "eed036ab870b23cb2e5952090934bc2fa0d19528a5be13c941f37c0b8350b6bc"
+  },
+  "card.svg": {
+   "bytes": 26773,
+   "fingerprint": "c4b6c3f9bbab3f8fa0c0cb0028f4b3f58535e3051c0e8d6ce669ddf3538e2d90",
+   "repository_id": 1248332368,
+   "sha256": "f20c8fc5cf76c281c9c59978cc1b75ae7b96b94ba47ca5c54ec5aa8d896ca4b4"
+  }
+ },
+ "provenance": {
+  "fingerprint": "c4b6c3f9bbab3f8fa0c0cb0028f4b3f58535e3051c0e8d6ce669ddf3538e2d90",
+  "first_run_at": "2026-12-28T22:30:04Z",
+  "last_changed_at": "2026-12-28T22:30:04Z",
+  "last_run_at": "2026-12-28T22:30:04Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-invoice-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
