@@ -41,6 +41,16 @@ class InvoiceReferenceTests(unittest.TestCase):
                 self.assertTrue(path.is_relative_to(REPO_ROOT.resolve()))
                 self.assertTrue(path.is_file(), f"missing referenced file: {rel_path}")
 
+    def test_skill_distinguishes_renderer_logo_defaults(self) -> None:
+        skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+
+        self.assertIn(
+            "`render_invoice.py` uses `assets/logo.png` by default when the file exists; "
+            "`render_pdf.py` draws a logo only when `--logo` is given, so pass "
+            "`--logo assets/logo.png` in a full checkout.",
+            skill,
+        )
+
     def test_quality_validator_rejects_unrelated_homepage(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

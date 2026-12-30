@@ -192,7 +192,7 @@ To render the committed Markdown example as a separate PDF, use `python3 scripts
 | Optional preview packages | `pypdfium2==5.8.0` and `pillow==13.0.0` for `--png`. |
 | Existing example input | `assets/examples/example.md` is the committed Markdown example. For a new render, use a fresh output path such as `output/example-render.pdf` or `output/example-render.md`; keep curated files in `assets/examples/` intact. |
 
-The text bundle needs the templates, references, and renderer scripts. The logo and committed PDF, DOCX, and PNG example files are full-checkout presentation assets; they are not text inputs required to render Markdown. When a logo is available in a full checkout, the PDF renderer uses `assets/logo.png` by default.
+The text bundle needs the templates, references, and renderer scripts. The logo and committed PDF, DOCX, and PNG example files are full-checkout presentation assets; they are not text inputs required to render Markdown. `render_invoice.py` uses `assets/logo.png` by default when the file exists; `render_pdf.py` draws a logo only when `--logo` is given, so pass `--logo assets/logo.png` in a full checkout.
 
 ## Network Boundary
 
