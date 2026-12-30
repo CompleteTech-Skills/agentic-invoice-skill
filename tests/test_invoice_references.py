@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -61,6 +63,31 @@ metadata:
         with mock.patch.object(quality, "ROOT", root):
             with self.assertRaisesRegex(RuntimeError, "homepage"):
                 quality.validate_clawhub_bundle()
+
+    def test_no_pdf_writes_markdown_out(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            markdown_out = Path(temporary) / "nested" / "draft.md"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(REPO_ROOT / "scripts/render_invoice.py"),
+                    "--template",
+                    "pilot-deposit-invoice",
+                    "--no-pdf",
+                    "--markdown-out",
+                    str(markdown_out),
+                    "--var",
+                    "invoice_number=INV-1001",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            self.assertTrue(markdown_out.is_file())
+            self.assertEqual(markdown_out.read_text(encoding="utf-8"), proc.stdout.strip())
+            self.assertIn("INV-1001", proc.stdout)
 
 
 if __name__ == "__main__":
