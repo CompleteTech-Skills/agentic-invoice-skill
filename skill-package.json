@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "family": "completetech-skills",
-  "repository": "CompleteTech-LLC/agentic-invoice-skill",
+  "repository": "CompleteTech-Skills/agentic-invoice-skill",
   "skill_name": "agentic-invoice-skill",
   "kind": "catalog-renderer",
   "entrypoints": ["scripts/render_invoice.py", "scripts/render_pdf.py"],
