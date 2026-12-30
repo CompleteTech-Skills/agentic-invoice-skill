@@ -4,4 +4,5 @@ interface:
   default_prompt: "Use $agentic-invoice-skill to choose and draft the right invoice for an agentic development engagement."
 
 policy:
+  # Deliberate Codex restriction: select explicitly with $agentic-invoice-skill.
   allow_implicit_invocation: false
