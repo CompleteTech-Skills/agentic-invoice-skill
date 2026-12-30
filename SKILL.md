@@ -6,7 +6,7 @@ version: 1.0.10
 metadata:
   openclaw:
     skillKey: agentic-invoice-skill
-    homepage: https://github.com/CompleteTech-LLC/agentic-invoice-skill
+    homepage: https://github.com/CompleteTech-Skills/agentic-invoice-skill
     requires:
       bins:
         - python3
@@ -97,7 +97,7 @@ Choose by the actual commercial trigger first.
 |---|---|
 | Several templates fit | Choose the invoice closest to the actual billing trigger. |
 | Delivery happened before acceptance | If the contract bills on milestone acceptance, use `milestone-invoice`, not `prototype-delivery-invoice`. |
-| Facts are incomplete | Keep missing values as `TBD` and do not invent payment, tax, PO, or banking details. |
+| Facts are incomplete | Leave unknown fields unresolved and mark the document as a draft; do not invent payment, tax, PO, or banking details. |
 
 ## Quality Rules
 
@@ -127,7 +127,7 @@ Choose by the actual commercial trigger first.
 | Area | Runtime behavior |
 |---|---|
 | Execution | Runs local Python entry points: `scripts/render_invoice.py` and `scripts/render_pdf.py`. |
-| Reads | Bundled templates, references, examples, `assets/logo.png`, and user-provided Markdown or invoice variables. |
+| Reads | Text bundle inputs: templates, references, and user-provided Markdown or invoice variables. A full checkout also includes `assets/logo.png` and the curated files under `assets/examples/` for branded rendering and preview. |
 | Writes | Only user-selected `--out`, `--png`, `--markdown-out`, or default `output/` artifact paths. |
 | Network | Not required and not used for invoice drafting or document rendering. |
 
@@ -144,8 +144,12 @@ Use the local renderer for repeatable invoice drafts, template discovery, and br
 ```bash
 python3 scripts/render_invoice.py --list
 python3 scripts/render_invoice.py --stage milestone --list
-python3 scripts/render_invoice.py --template pilot-deposit-invoice --var client_name=Acme --var invoice_number=INV-1001 --var amount_due=6000
+python3 scripts/render_invoice.py --template pilot-deposit-invoice \
+  --var invoice_number=INV-1001 --var issue_date=2026-05-24 --var due_date=2026-06-08 \
+  --var contract_id=ADSA-DEMO-0001 --var workflow="support triage pilot" --var amount_due="USD 6,000"
 ```
+
+For `pilot-deposit-invoice`, supply the template's actual fields: `invoice_number`, `issue_date`, `due_date`, `contract_id`, `workflow`, and `amount_due`. For `milestone-invoice`, supply `invoice_number`, `milestone_name`, `sow_id`, `issue_date`, `due_date`, `line_items`, `subtotal`, `credit`, and `amount_due`. Use verified facts for each field. The renderer leaves any unsupplied field visibly as `{field_name}`; resolve it to a verified value or replace it with `TBD` in the draft before review.
 
 | Need | Command Pattern |
 |---|---|
@@ -164,15 +168,20 @@ python3 scripts/render_invoice.py --template milestone-invoice \
   --out artifact.pdf --png artifact.png \
   --title "Invoice INV-2026-0461" --doc-type "MILESTONE INVOICE" \
   --meta "INVOICE NO.=INV-2026-0461" --meta "DUE=2026-06-23" --no-cover \
-  --var client_name="Client Name" --var workflow="support triage"
+  --var invoice_number="INV-2026-0461" --var milestone_name="Prototype milestone" \
+  --var sow_id="ADSA-2026-0142" --var issue_date="2026-06-08" --var due_date="2026-06-23" \
+  --var line_items="Prototype milestone: USD 11,200.00" --var subtotal="USD 11,200.00" \
+  --var credit="USD 1,680.00" --var amount_due="USD 9,520.00"
 ```
+
+To render the committed Markdown example as a separate PDF, use `python3 scripts/render_pdf.py --markdown assets/examples/example.md --out output/example-render.pdf --logo assets/logo.png --title "Invoice INV-2026-0461" --doc-type "MILESTONE INVOICE"`. Choose new output paths so curated example files are preserved. With `--no-pdf`, `render_invoice.py` prints the rendered Markdown to stdout; add `--markdown-out output/draft.md` if you also need a saved copy.
 
 | Output Need | Use |
 |---|---|
 | Branded PDF | `--out artifact.pdf` |
 | PNG preview | `--png artifact.png` |
 | Markdown source | `--markdown-out artifact.md` |
-| Markdown only | `--no-pdf` |
+| Markdown only | `--no-pdf` (prints the rendered Markdown to stdout; it does not write a file unless `--markdown-out` is also provided) |
 | Single-document invoice | `--no-cover` |
 | Existing billing Markdown to PDF | `python3 scripts/render_pdf.py --markdown invoice.md --out invoice.pdf --logo assets/logo.png --title "Invoice INV-2026-0461" --doc-type "MILESTONE INVOICE"` |
 
@@ -181,7 +190,9 @@ python3 scripts/render_invoice.py --template milestone-invoice \
 | Markdown subset | `#`, `##`, `###`, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. |
 | Required package | `reportlab==4.5.1` for PDF rendering. |
 | Optional preview packages | `pypdfium2==5.8.0` and `pillow==13.0.0` for `--png`. |
-| Example output | See `assets/examples/` for rendered Markdown, PDF, and PNG artifacts. |
+| Existing example input | `assets/examples/example.md` is the committed Markdown example. For a new render, use a fresh output path such as `output/example-render.pdf` or `output/example-render.md`; keep curated files in `assets/examples/` intact. |
+
+The text bundle needs the templates, references, and renderer scripts. The logo and committed PDF, DOCX, and PNG example files are full-checkout presentation assets; they are not text inputs required to render Markdown. `render_invoice.py` uses `assets/logo.png` by default when the file exists; `render_pdf.py` draws a logo only when `--logo` is given, so pass `--logo assets/logo.png` in a full checkout.
 
 ## Network Boundary
 
