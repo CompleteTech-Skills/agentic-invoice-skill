@@ -4,7 +4,7 @@
 
 **CompleteTech LLC Skills** — Billing drafts from approved commercial facts.
 
-[Overview](README.md) · [Agent instructions](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Skill library](https://github.com/CompleteTech-LLC/agentic-services-orchestrator-skill/blob/main/references/skill-family.md)
+[Overview](README.md) · [Agent instructions](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Skill library](https://github.com/CompleteTech-Skills/agentic-services-orchestrator-skill/blob/main/references/skill-family.md)
 
 ## 1. Choose the right skill
 
@@ -15,7 +15,7 @@ This is a `catalog-renderer`. Its install/activation key is **`agentic-invoice-s
 Python 3.12 is the shared CI baseline. Git is needed only for cloning. The full GitHub checkout includes the existing brand assets; text-only registry packages can omit binary logos/previews and are not the target of the checkout validator.
 
 ```bash
-git clone https://github.com/CompleteTech-LLC/agentic-invoice-skill.git agentic-invoice-skill
+git clone https://github.com/CompleteTech-Skills/agentic-invoice-skill.git agentic-invoice-skill
 cd agentic-invoice-skill
 python3 -m venv .venv
 . .venv/bin/activate
@@ -27,14 +27,14 @@ On Windows PowerShell, create the environment with `py -3 -m venv .venv`, then u
 
 ## 3. Run a safe demonstration
 
-Run from the skill root. The commands below use bundled synthetic/example inputs, not client data. They can replace an earlier demonstration at the same output path; choose a new filename when retaining prior output.
+Run from the skill root. These commands render the existing bundled synthetic Markdown example, not client data, to a new output path. Pick an unused filename if you run the demonstration again.
 
 ```bash
 python scripts/render_invoice.py --list
-python scripts/render_pdf.py --markdown assets/examples/example.md --out output/onboarding-demo.pdf --logo assets/logo.png --no-cover --doc-type "INVOICE" --title "Invoice onboarding demonstration"
+python scripts/render_pdf.py --markdown assets/examples/example.md --out output/onboarding-demo-run-01.pdf --logo assets/logo.png --no-cover --doc-type "INVOICE" --title "Invoice onboarding demonstration"
 ```
 
-The catalog lists available templates; the second command renders the bundled demonstration Markdown to `output/onboarding-demo.pdf`. This is a rendering smoke test, not approval of its illustrative facts.
+The catalog lists available templates; the second command renders `assets/examples/example.md` to `output/onboarding-demo-run-01.pdf`. This renders the example as-is; it does not fill a template with new facts. It is a rendering smoke test, not approval of its illustrative facts.
 
 Open the generated output and inspect page breaks, tables, logo, text and any remaining placeholders. Package validation checks structure; it does not certify visual quality or factual correctness. Committed previews in `assets/examples/` are references, not destinations for your first run.
 

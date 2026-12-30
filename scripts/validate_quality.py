@@ -274,8 +274,8 @@ def validate_clawhub_bundle() -> None:
     if openclaw.get("skillKey") != name:
         raise RuntimeError("metadata.openclaw.skillKey must match name")
     homepage = openclaw.get("homepage")
-    if not homepage or not str(homepage).startswith("https://github.com/CompleteTech-LLC/"):
-        raise RuntimeError("metadata.openclaw.homepage must point to the CompleteTech GitHub repo")
+    if homepage != "https://github.com/CompleteTech-Skills/agentic-invoice-skill":
+        raise RuntimeError("metadata.openclaw.homepage must point to the canonical agentic-invoice-skill repository")
     requires = openclaw.get("requires") or {}
     bins = requires.get("bins") or []
     if list(ROOT.glob("*.py")) or list((ROOT / "scripts").glob("*.py")):

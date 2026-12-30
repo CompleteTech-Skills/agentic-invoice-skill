@@ -115,18 +115,17 @@ Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/e
 - Net 15 terms; rendered with `--no-cover` for a proper single-document invoice.
 - Demonstration artifact — never invents bank, tax ID, or PO numbers.
 
-Generate it in one command (branded billing PDF + Markdown):
+Render the existing Markdown example as a fresh PDF and PNG preview:
 
 ```bash
 pip install -r requirements.txt
-python3 scripts/render_invoice.py --template milestone-invoice \
-  --out assets/examples/example.pdf --png assets/examples/example.png \
-  --markdown-out assets/examples/example.md \
+python3 scripts/render_pdf.py --markdown assets/examples/example.md \
+  --out output/milestone-example.pdf --png output/milestone-example.png \
   --logo assets/logo.png --no-cover --title "Invoice INV-2026-0461" --doc-type "MILESTONE INVOICE" \
   --meta "INVOICE NO.=INV-2026-0461" --meta "DUE=2026-06-23"
 ```
 
-The committed `example.{md,pdf,png}` use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot; pass `--var key=value` to fill template placeholders with your own facts.
+The committed `example.{md,pdf,png}` use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot. This command renders that Markdown input; it does not fill a catalog template. To fill a template, use `scripts/render_invoice.py` with `--template` and `--var`, and write generated files to fresh paths such as `output/milestone-draft.pdf` and `output/milestone-draft.md` (the default PDF path is under `output/`).
 
 ## Brand Notes
 
